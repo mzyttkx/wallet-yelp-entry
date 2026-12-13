@@ -22,6 +22,13 @@ if (charCount < 1 || charCount > 199 || line.trim() === '') {
   process.exit(1);
 }
 
+// The brief wants star-rating energy up front: exactly five star
+// glyphs opening the line, so the verdict reads before the complaint.
+if (!/^[★☆]{5} /u.test(line)) {
+  console.error('line must open with a five-star rating');
+  process.exit(1);
+}
+
 // One line only: a stray newline would read as a second review, and
 // padding would blunt the verdict, so refuse anything untrimmed.
 if (/[\r\n]/.test(line) || line.trim() !== line) {
